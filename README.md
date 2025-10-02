@@ -93,12 +93,9 @@ import DouyinOpenSDK
 
     override func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
         let result = DouyinOpenSDKApplicationDelegate.sharedInstance().application(app, open: url, sourceApplication: options[UIApplication.OpenURLOptionsKey.sourceApplication] as? String, annotation: options[UIApplication.OpenURLOptionsKey.annotation] as? String)
-        return result;
+        return super.application(app, open: url, options: options);
     }
 
-    func onLog(_ logInfo: String) {
-        NSLog("douyin log %@", logInfo)
-    }
 }
 
 ```
